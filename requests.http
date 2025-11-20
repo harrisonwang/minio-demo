@@ -1,0 +1,77 @@
+### 1.上传单个文件到默认存储桶
+POST http://localhost:8080/s3/files
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="keyviz-v2.0.0a2-linux.zip"
+Content-Type: application/zip
+
+< /home/ai/下载/keyviz-v2.0.0a2-linux.zip
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 2.上传单个文件到指定存储桶
+POST http://localhost:8080/s3/buckets/test2-bucket/files
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="tab.svg"
+Content-Type: image/svg+xml
+
+< /home/ai/下载/tab.svg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 3.批量上传文件到默认存储桶
+POST http://localhost:8080/s3/files/batch
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="typora-plugin@v1.15.15.zip"
+Content-Type: application/zip
+
+< /home/ai/下载/typora-plugin@v1.15.15.zip
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="StreamFX-Public-0.12.0a45.zip"
+Content-Type: application/zip
+
+< /home/ai/下载/StreamFX-Public-0.12.0a45.zip
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 4.批量上传文件到指定存储桶
+POST http://localhost:8080/s3/buckets/test2-bucket/files/batch
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="typora-plugin@v1.15.15.zip"
+Content-Type: application/zip
+
+< /home/ai/下载/typora-plugin@v1.15.15.zip
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="StreamFX-Public-0.12.0a45.zip"
+Content-Type: application/zip
+
+< /home/ai/下载/StreamFX-Public-0.12.0a45.zip
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 5.列出默认存储桶中的所有文件
+# @name defaultListFiles
+GET http://localhost:8080/s3/files
+Accept: application/json
+
+### 6.列出指定存储桶中的所有文件
+# @name specificListFiles
+GET http://localhost:8080/s3/buckets/test2-bucket/files
+Accept: application/json
+
+### 7.下载默认存储桶中的文件
+GET http://localhost:8080/s3/files/{{defaultListFiles.response.body.$[0].objectName}}
+Accept: application/zip
+
+### 8.下载指定存储桶中的文件
+GET http://localhost:8080/s3/buckets/test2-bucket/files/{{specificListFiles.response.body.$[0].objectName}}
+Accept: image/svg+xml
+
+### 9.删除文件
+DELETE http://localhost:8080/s3/files/{{defaultListFiles.response.body.$[0].objectName}}
+
+### 10.删除指定存储桶中的文件
+DELETE http://localhost:8080/s3/buckets/test2-bucket/files/{{specificListFiles.response.body.$[0].objectName}}
